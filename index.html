@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Welcome to Leo 🦁</title><meta name="theme-color" content="#140a2e"><meta name="description" content="A wholesome welcome game for our new Leo micro group.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E">
+<style>
+:root{--c:#ffc83d;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#140a2e}
+body{margin:0;min-height:100vh;color:#f6efff;font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;background:radial-gradient(circle at 20% 0,#3b1a7a,#140a2e 62%),#140a2e;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow-x:hidden}
+main{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:30px 16px 40px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1{font-size:26px;margin:8px 0;background:linear-gradient(90deg,#ffd75e,#ff9ee7);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:20px;margin:10px 0;line-height:1.35}
+p{line-height:1.55}
+.lion{font-size:92px;line-height:1.1;animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px) rotate(5deg)}}
+.tag{letter-spacing:.26em;font-size:11px;color:var(--c);margin:6px 0}
+.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:16px;margin:14px 0}
+button,input{font:inherit}
+button{border:0;border-radius:14px;padding:14px 18px;font-weight:700;background:linear-gradient(135deg,#ffd75e,#ff9f1c);color:#2a1500;margin:5px 0;width:100%;touch-action:manipulation;cursor:pointer;box-shadow:0 4px 14px rgba(255,170,0,.3)}
+button:active{transform:scale(.96)}
+.opt{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,200,61,.55);text-align:left;font-weight:600;box-shadow:none}
+input{width:100%;padding:13px;border-radius:14px;border:2px solid #ffc83d;background:rgba(255,255,255,.1);color:#fff;margin:8px 0}
+.dp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dp button{display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,255,255,.1);color:#fff;border:2px solid var(--k);padding:16px 6px;margin:0;box-shadow:none}
+.dp i{font-style:normal;font-size:38px}.dp small{opacity:.7;font-weight:400;font-size:12px}
+.pr{height:8px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden;margin:0 0 8px}.pr i{display:block;height:100%;background:var(--c);transition:width .5s}
+.big{font-size:64px;line-height:1.2}
+.box{font-size:110px;cursor:pointer;display:inline-block;user-select:none;margin:20px 0;animation:bob 2s ease-in-out infinite}
+.shk{animation:shk .4s}@keyframes shk{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+.rain{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fall 2.4s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+.fld{position:relative;height:340px;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);touch-action:manipulation}
+.fl{position:absolute;top:-44px;font-size:38px;animation:drop linear forwards;user-select:none;cursor:pointer}@keyframes drop{to{transform:translateY(400px)}}
+.cd{border:3px solid var(--c);background:linear-gradient(160deg,#2a1060,#1a0b3d);border-radius:24px;padding:20px 16px;margin:14px 0;text-align:left;box-shadow:0 0 28px rgba(255,200,61,.2)}
+.cd h2{margin:4px 0;color:var(--c);text-align:center;font-size:24px}.cd p{white-space:pre-line;font-size:14px;line-height:1.7}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}.bar span{width:130px;text-align:left}.bar div{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.row{display:flex;gap:10px;align-items:center;justify-content:center;min-height:120px}.row button{margin:0}
+#snd{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:20;width:44px;height:44px;padding:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.3)}
+.bgf{position:fixed;bottom:0;pointer-events:none;opacity:.14;animation:up linear infinite;z-index:0}@keyframes up{from{transform:translateY(0)}to{transform:translateY(-115vh)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></head><body><button id="snd" aria-label="Sound" onclick="mu=!mu;this.textContent=mu?'🔊':'🔇'">🔊</button><main id="a"></main><script>
+var $=function(i){return document.getElementById(i)},S={n:"",d:0,sc:[0,0,0],st:[],u:[0,0,0],roar:0},bt=0,AC,mu=true;
+/* D: departments. n name, e emoji, c colour, s subtitle, k stickers, t [title, line] per trait, q 3 steps [question, [[option, reaction] x3]] (option k adds to trait k) */
+var D=[
+{n:"Secretary",e:"📝",c:"#4fd8ff",s:"Records & trust",k:["📒","🖊️","🗂️"],
+t:[["The Record Keeper","Nothing escapes your notes, and the whole team will trust your memory."],["The Calm Organizer","You keep everything tidy while everyone else panics. Peace follows you."],["The Chaos Translator","You turn messy ideas into clear words, and somehow make it fun."]],
+q:[["Meeting starts in 2 minutes and nobody has the agenda. You…",[["Open your notes. Agenda ready since yesterday 😎","Absolute legend. Even the pen is jealous."],["Build it live while everyone watches","Calm face, panic fingers. Perfect."],["Announce: today’s agenda is vibes","The vibes were approved unanimously."]]],
+["Someone shouts “we never decided that!”",[["Pull out the minutes from 3 meetings ago","Receipts delivered. Silence in the room."],["Ask everyone to recap, then write it down","Peace restored. Notebook closed gently."],["Say: “Technically we decided to decide later”","Nobody understood, everybody nodded."]]],
+["Your pen dies in the middle of the meeting!",[["Backup pen from your bag (always)","Of course there were 3 backups."],["Switch to phone notes without blinking","Smooth. Nobody noticed a thing."],["Declare it a sign to end the meeting","Meeting adjourned by a pen. Legendary."]]]]},
+{n:"Treasury",e:"💰",c:"#ffc83d",s:"Money & planning",k:["🪙","💰","🧾"],
+t:[["The Penny Guardian","Every rupee is safe with you. Our budget is in the best hands."],["The Smart Planner","You see the big picture and make every rupee work harder."],["The Lucky Spender","You know money is for making memories. Our events will never be boring."]],
+q:[["The club has ₹500 and a big event is coming. You…",[["Make a tiny strict budget sheet","Every rupee now has a job."],["Find sponsors first, then plan","Money found. Boss move."],["Spend ₹300 on balloons first (priorities!)","Balloons up. Morale is rich."]]],
+["A member wants a refund for a ₹20 snack…",[["Ask for the bill, politely","Bill found. Case closed."],["Offer next month’s snack instead","Everyone happy, books balanced."],["Pay from your own pocket and sigh","Hero of the canteen. Please don’t."]]],
+["Surprise! An extra ₹1000 appears!",[["Save it for emergencies","Treasure vault: locked."],["Split it: save, event, small party","The spreadsheet is crying with joy."],["Plan a party immediately","Treasury approved the dance floor."]]]]},
+{n:"GAT",e:"🎬",c:"#ff5c7a",s:"Execution & action",k:["🎬","🎤","🪑"],
+t:[["The Stage Commander","You lead from the front and get the whole team moving."],["The Backstage Hero","You fix things quietly, and the show runs because of you."],["The Plan B Wizard","When things go wrong, you turn it into the best part of the event."]],
+q:[["Event starts in 10 minutes and the chairs are still stacked!",[["Take charge: everyone gets a task","Chairs flew into place."],["Quietly arrange them yourself","Done before anyone noticed."],["Call it a “standing event”","Standing ovation. Literally."]]],
+["The mic stops working!",[["Shout: “Everyone, voices up!”","Even the back row could hear. Wow."],["Fetch the spare mic from your bag","Hero with a spare. Always."],["Start a sing-along instead","Plan B became the main event."]]],
+["Guests arrive 30 minutes early…",[["Welcome them like royalty","Red carpet energy unlocked."],["Give them a small job to help","Guests are now staff. Smart."],["Start a surprise mini game","Chaos, but fun chaos."]]]]},
+{n:"Marketing",e:"📣",c:"#ff4fd8",s:"Posts & hype",k:["📸","📣","🔥"],
+t:[["The Viral Creator","Your ideas get noticed, and people will talk about our club because of you."],["The Brand Brain","You think smart, plan well, and make our club look great."],["The Hype Machine","Your energy is contagious. Everyone will hear us roar."]],
+q:[["The poster needs a slogan in 5 minutes!",[["“Come for the vibe, stay for the roar”","Caption legend detected."],["Check what worked last time, then write","Smart and stylish."],["ALL CAPS and 12 emojis 🔥🔥🔥","Subtle? No. Effective? Yes."]]],
+["Only 3 people saw your post…",[["Make a funnier reel immediately","The reel went zoom."],["Check timing and hashtags","The algorithm bowed respectfully."],["Tag everyone you know. Everyone.","Notifications exploded."]]],
+["A stranger asks: “What is Leo?”",[["Tell a story from your best event","They want to join now."],["Give a clean 10 second pitch","Short, sharp, perfect."],["Roar. Just roar.","They joined out of fear."]]]]}];
+var U=[["What do you want most from this year?",[["New friends 🫂","Friends who feel like family. Beautiful."],["To learn leadership 🌱","Every great leader starts exactly like this."],["To help people 🤲","This is the Leo heart. We see you."]]],
+["A new member looks nervous and alone. You…",[["Sit next to them and say hi","Small kindness, huge difference."],["Introduce them to everyone","Instant family unlocked."],["Make them laugh","Nervousness: defeated by comedy."]]],
+["What makes a team strong?",[["Trust","Trust is the glue. Wise answer."],["Fun and laughter","A team that laughs together stays together."],["Showing up for each other","This. Exactly this."]]]];
+var WS=["make friends who feel like family","grow into a confident leader","help people who really need it"],BS=["trust","fun and laughter","showing up for each other"];
+
+function E(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tn(f,d,v){if(!mu)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(v||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function win(){[523,659,784,1047].forEach(function(f,i){setTimeout(function(){tn(f,.25)},i*110)})}
+function rain(em){for(var i=0;i<22;i++){var s=document.createElement("span");s.className="rain";s.textContent=em[i%em.length];s.style.left=Math.random()*94+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},3200,s)}}
+function show(h){var m=$("a");m.style.animation="none";m.innerHTML=h;void m.offsetWidth;m.style.animation="";scrollTo(0,0)}
+function head(n,t){return'<div class="pr"><i style="width:'+n/5*100+'%"></i></div><div class="tag">LEVEL '+n+' OF 5</div><h1>'+t+'</h1>'}
+function col(c){document.documentElement.style.setProperty("--c",c)}
+
+/* generic Q&A with a reaction after every answer */
+function Q(a,i,fn,done,lb,ems){var q=a[i];show(head(lb[0],lb[1])+'<div class="tag">QUESTION '+(i+1)+' OF '+a.length+'</div><h2>'+q[0]+'</h2>'+q[1].map(function(o,k){return'<button class="opt" onclick="A('+k+')">'+o[0]+'</button>'}).join(""));
+window.A=function(k){var o=q[1][k];fn(k,i);tn(880,.15);rain([ems[i],"✨","❤️"]);show('<div class="big">'+ems[i]+'</div><h2>'+o[1]+'</h2><button onclick="N()">'+(i<a.length-1?"Next ▶":"Continue ▶")+'</button>');window.N=function(){i<a.length-1?Q(a,i+1,fn,done,lb,ems):done()}}}
+
+function env(){col("#ffc83d");show('<div class="tag">A LETTER FOR YOU</div><div class="box" onclick="op()">💌</div><h1>Someone sent you a letter</h1><p>Tap the envelope</p>')}
+function op(){tn(660,.15);rain(["💌","✨"]);show('<div class="lion">🦁</div><h1>Welcome to Leo!</h1><div class="tag">SERVICE · ROAR</div><b>Service over self</b><div class="card"><p>Welcome to our new micro group! We made a small game just for you. Clear the levels, answer honestly, and at the end a special welcome card is waiting. Ready?</p><input id="nm" maxlength="20" placeholder="Your name" onkeydown="if(event.key===\'Enter\')go()"><button onclick="go()">Game shuru karo 🎮</button></div>')}
+function go(){S.n=$("nm").value.trim()||"Friend";tn(660,.15);lvl1()}
+
+/* level 1: catch hearts */
+function lvl1(){var got=0,lives=3,run=true;show(head(1,"Catch the hearts")+'<p>Catch 10 ❤️ for the team. Avoid 💔!</p><div class="tag" id="hd"></div><div class="fld" id="fd"></div>');
+function hud(){$("hd").textContent="❤️ "+got+"/10   ·   "+"🫶".repeat(lives)}hud();
+function end(w){run=false;clearInterval(iv);if(w){win();rain(["❤️","✨"]);show('<div class="big">🎉</div><h1>Level 1 cleared!</h1><p>10 hearts caught. The team is already in love with you.</p><button onclick="pick()">Next level ▶</button>')}else{tn(200,.3);show('<div class="big">💔</div><h1>Oops!</h1><p>Too many broken hearts. No worries, try again!</p><button onclick="lvl1()">Try again 💪</button>')}}
+var iv=setInterval(function(){if(!run)return;var s=document.createElement("span"),b=Math.random()<.28;s.className="fl";s.textContent=b?"💔":"❤️";s.style.left=Math.random()*82+"%";s.style.animationDuration=(2.6+Math.random()*1.4)+"s";
+s.onpointerdown=function(){if(s.dead||!run)return;s.dead=1;s.remove();if(b){lives--;tn(200,.2)}else{got++;tn(700+got*40,.1)}hud();if(got>=10)end(1);else if(lives<=0)end(0)};s.onanimationend=function(){s.remove()};$("fd").appendChild(s)},650)}
+
+/* level 2: department + role Q&A */
+function pick(){col("#ffc83d");var h=head(2,"Choose your department")+'<p>Hi '+E(S.n)+'! Which team are you in?</p><div class="dp">';D.forEach(function(d,i){h+='<button style="--k:'+d.c+'" onclick="sel('+i+')"><i>'+d.e+'</i>'+d.n+'<small>'+d.s+'</small></button>'});show(h+'</div>')}
+function sel(i){S.d=i;S.sc=[0,0,0];S.st=[];var d=D[i];col(d.c);tn(784,.15);Q(d.q,0,function(k,j){S.sc[k]++;S.st.push(d.k[j])},hq,[2,d.n+" challenge"],d.k)}
+/* level 3: from the heart */
+function hq(){col("#ffc83d");Q(U,0,function(k,j){S.u[j]=k},roar,[3,"From the heart"],["💛","🫶","🌟"])}
+/* level 4: roar meter */
+function roar(){var n=0,t=6,iv=0;col(D[S.d].c);show(head(4,"Roar meter")+'<p>Tap the lion as fast as you can for 6 seconds!</p><div class="big" id="ln" style="cursor:pointer;user-select:none;touch-action:manipulation">🦁</div><div class="pr"><i id="rm"></i></div><p id="rt">Tap to start!</p>');
+$("ln").onpointerdown=function(){if(t<=0)return;n++;tn(300+n*20,.06);$("rm").style.width=Math.min(100,n/20*100)+"%";if(!iv)iv=setInterval(function(){t--;$("rt").textContent="⏱ "+t+"s";if(t<=0){clearInterval(iv);S.roar=n;win();$("rt").innerHTML=(n>=20?"🔥 LEGENDARY ROAR!":n>=12?"🦁 Mighty roar!":"😺 Cute roar!")+" ("+n+" taps)<button onclick=\"box()\">Next ▶</button>"}},1000)}}
+/* level 5: reward box, last question, card */
+function box(){bt=0;show(head(5,"Your reward")+'<p>A gift is waiting. Tap the box 3 times</p><div class="box" id="bx" onclick="tap()">🎁</div><p id="bm"></p>')}
+function tap(){if(bt>=3)return;var b=$("bx");bt++;tn(400+bt*150,.12);b.classList.remove("shk");void b.offsetWidth;b.classList.add("shk");$("bm").textContent=["Tap again!","One more!","…"][bt-1];if(bt>=3){b.textContent="👑";win();rain(["🎉","🦁","✨",D[S.d].e]);setTimeout(ask,1300)}}
+function ask(){show('<div class="big">👑</div><h1>'+E(S.n)+', one last question…</h1><div class="card"><p>This year we choose service over self.<br><b>Will you lead with us?</b></p></div><div class="row"><button onclick="yes()">Haan, always ❤️</button><button class="opt" id="no">Nahi</button></div>');
+var b=$("no"),c=0;function run(e){e.preventDefault();c++;if(c>3){b.textContent="Okay fine… Haan ❤️";b.onpointerdown=b.onmouseenter=null;b.onclick=yes;b.style.transform="none";return}b.style.transform="translate("+(Math.random()*150-75)+"px,"+(Math.random()*110-55)+"px)"}b.onpointerdown=run;b.onmouseenter=run}
+function yes(){win();rain(["🎉","❤️","🦁","✨"]);card()}
+function card(){var d=D[S.d],w=S.sc.indexOf(Math.max.apply(0,S.sc)),r=d.t[w],rd=S.roar>=20?"legendary":S.roar>=12?"mighty":"cute",bars="",
+L="Dear "+S.n+",\n\nWelcome to our new micro group! 🦁 From today you are part of a family that believes in service over self.\n\nYou joined as "+d.n+", and our little game already told us who you are: "+r[0]+". "+r[1]+"\n\nYou told us you want to "+WS[S.u[0]]+", and we promise to help you with that. You also believe a team grows on "+BS[S.u[2]]+", and honestly, that is exactly the kind of heart we need.\n\nYour roar was "+rd+" ("+S.roar+" taps), and you caught every heart we threw at you. We loved that.\n\nThis year will not always be easy, but we will laugh, learn, fail, try again and lead together. Whenever you feel low, remember you are not alone here. Ask for help, share your ideas, and be proud of who you are.\n\nThank you for saying yes. Now go enjoy your card, take a screenshot and show it to the group. Let’s make this year more gud. 🦁\n\nWith love,\nYour Leo family";
+d.t.forEach(function(t,k){bars+='<div class="bar"><span>'+t[0]+'</span><div><i style="width:'+S.sc[k]/3*100+'%"></i></div></div>'});window.LT=L;
+show('<div class="cd"><div class="big" style="text-align:center">'+d.e+'</div><div class="tag" style="text-align:center">OFFICIAL WELCOME CARD</div><h2>'+E(S.n)+'</h2><div style="text-align:center">'+d.n+' · <b>'+r[0]+'</b></div><div style="text-align:center;font-size:26px;margin:8px 0">'+S.st.join(" ")+'</div>'+bars+'<p>'+E(L)+'</p></div><button onclick="shr()">📤 Share my card</button><button class="opt" onclick="pick()">🔁 Try another department</button>')}
+function shr(){var t=window.LT+"\n\n"+location.href;try{if(navigator.share)navigator.share({text:t}).catch(function(){});else navigator.clipboard.writeText(t).then(function(){alert("Copied! 📋")})}catch(e){}}
+["🦁","❤️","✨","🎉","💛","👑"].forEach(function(e,i){var s=document.createElement("span");s.className="bgf";s.textContent=e;s.style.left=(8+i*16)+"vw";s.style.fontSize=(24+i%3*10)+"px";s.style.animationDuration=(14+i*3)+"s";s.style.animationDelay=-i*4+"s";document.body.appendChild(s)});
+env();
+</script></body></html>
